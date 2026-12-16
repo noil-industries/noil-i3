@@ -55,5 +55,6 @@ noili3 replaces an i3 installed under the same prefix.
 License
 -------
 
-noili3 is based on i3 by Michael Stapelberg and contributors and is
-distributed under the same BSD license. See [LICENSE](LICENSE).
+noili3 is based on i3 by Michael Stapelberg and contributors, with
+modifications by noil-industries. See [LICENSE](LICENSE) for the BSD
+license and [i3bar/LICENSE](i3bar/LICENSE) for i3bar's license.
