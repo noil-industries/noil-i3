@@ -6,7 +6,7 @@
 project(
   'i3',
   'c',
-  version: '4.25',
+  version: '0.1',
   default_options: [
     'c_std=c11',
     'warning_level=1',  # enable all warnings (-Wall)
@@ -35,7 +35,11 @@ endif
 
 cdata = configuration_data()
 
-version_array = meson.project_version().split('.')
+NOIL_I3_VERSION = meson.project_version()
+UPSTREAM_VERSION = '4.25'
+
+# IPC clients use these numbers to detect upstream i3 features.
+version_array = UPSTREAM_VERSION.split('.')
 cdata.set('MAJOR_VERSION', version_array[0].to_int())
 cdata.set('MINOR_VERSION', version_array[1].to_int())
 if version_array.length() > 2
@@ -43,7 +47,10 @@ if version_array.length() > 2
 else
   cdata.set('PATCH_VERSION', 0)
 endif
-cdata.set_quoted('I3_VERSION', '@VCS_TAG@')
+cdata.set_quoted('NOIL_I3_VERSION', NOIL_I3_VERSION)
+cdata.set_quoted('UPSTREAM_VERSION', UPSTREAM_VERSION)
+cdata.set_quoted('NOIL_I3_BUILD', '@VCS_TAG@')
+cdata.set('I3_VERSION', 'NOIL_I3_BUILD " (based on i3 " UPSTREAM_VERSION ")"')
 cdata.set_quoted('SYSCONFDIR', join_paths(get_option('prefix'), get_option('sysconfdir')))
 
 if get_option('b_sanitize').split(',').contains('address')
@@ -59,13 +66,14 @@ config_h_in = configure_file(
   output: 'config.h.in',
   configuration: cdata,
 )
-config_h = declare_dependency(
-  sources: vcs_tag(
-    input: config_h_in,
-    output: 'config.h',
-    fallback: meson.project_version() + '-non-git',
-  )
+version_header = vcs_tag(
+  input: config_h_in,
+  output: 'config.h',
+  command: [find_program('sh'), meson.current_source_dir() / 'meson/version.sh',
+            meson.current_source_dir(), NOIL_I3_VERSION],
+  fallback: NOIL_I3_VERSION + '-unknown',
 )
+config_h = declare_dependency(sources: version_header)
 
 ################################################################################
 # docs generation
@@ -394,7 +402,7 @@ custom_target(
           'i3bar/src/apps.rs', 'i3bar/src/view.rs', 'i3bar/src/menu.rs', 'i3bar/noili3-status.conf', 'i3bar/noili3/Cargo.toml', 'i3bar/noili3/src/lib.rs'],
   output: 'i3bar',
   command: [find_program('sh'), files('i3bar/build-rust.sh'), cargo,
-            '@INPUT0@', meson.current_build_dir() / 'cargo', '@OUTPUT@'],
+            '@INPUT0@', meson.current_build_dir() / 'cargo', '@OUTPUT@', version_header],
   install: true,
   install_dir: get_option('bindir'),
   install_mode: 'rwxr-xr-x',
@@ -585,6 +593,11 @@ executable(
   dependencies: common_deps,
   link_with: libi3,
 )
+
+if find_program('git', required: false).found()
+  test('version', find_program('sh'),
+       args: [files('testcases/version.sh'), meson.current_source_dir() / 'meson/version.sh'])
+endif
 
 test(
   'animation',

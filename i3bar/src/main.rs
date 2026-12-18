@@ -291,8 +291,8 @@ fn main() -> Result<()> {
         .any(|s| matches!(&**s, "-v" | "--version" | "-h" | "--help"))
     {
         println!(
-            "noili3 i3bar {} [--bar_id ID] [--socket PATH]",
-            env!("CARGO_PKG_VERSION")
+            "noil-i3 i3bar {} [--bar_id ID] [--socket PATH]",
+            option_env!("NOIL_I3_BUILD").unwrap_or(env!("CARGO_PKG_VERSION"))
         );
         return Ok(());
     }

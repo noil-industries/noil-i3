@@ -52,6 +52,27 @@ sudo ninja -C build install
 The programs keep their i3 names (`i3`, `i3bar`, `i3-msg` and so on), so
 noili3 replaces an i3 installed under the same prefix.
 
+Versioning
+----------
+
+The project version in `meson.build` sets `NOIL_I3_VERSION`. Use `0.1` for
+the first release, `0.1.1` for a bug fix and `0.2` for the next feature
+release. Omit a zero patch number. Update `UPSTREAM_VERSION` separately
+when changing the i3 base. It supplies the numeric IPC version fields.
+
+After committing and testing a release, run `./release.sh` to create a
+local annotated tag matching the project version. Rebuild with Ninja to
+pick up the tag. A clean checkout of that tag reports, for example,
+
+```text
+noil-i3 version 0.1 (based on i3 4.25)
+```
+
+A build 15 commits later might report `0.1-15-g38781a6`. Before a matching
+tag exists, Git builds use the shorter form `0.1-g38781a6`. A trailing
+`+` means tracked files have local changes. Source archives without Git
+metadata use the plain project version.
+
 License
 -------
 
