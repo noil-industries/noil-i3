@@ -1,0 +1,6 @@
+<RCC><qresource prefix="/">
+<file>qml/Main.qml</file>
+<file>qml/Alpine.qml</file>
+<file>qml/Panel.qml</file>
+<file>assets/alpine.png</file>
+</qresource></RCC>

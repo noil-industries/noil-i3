@@ -1,0 +1,41 @@
+[appearance]
+# Empty selects Alpine. Use an absolute file path or "desktop" for the NOIL feh image.
+wallpaper = ""
+background_mode = "cover" # cover, fit, solid
+dim_opacity = 0.12
+authentication_dim_opacity = 0.34
+blur_enabled = true
+blur_radius = 12
+accent_color = "#409CFF"
+corner_radius = 14
+
+[clock]
+enabled = true
+format = "24h"
+show_date = true
+show_seconds = false
+font_family = "Noto Sans"
+font_weight = "Light"
+
+[interface]
+show_username = true
+show_network = true
+show_battery = true
+show_keyboard_layout = true
+show_unlock_hint = true
+
+[animations]
+enabled = true
+reduced_motion = false
+transition_duration = 380
+
+[behavior]
+# The buffer is always erased on timeout.
+return_to_idle_seconds = 15
+
+[monitors]
+authentication_monitor = "active" # active or primary
+show_secondary_clock = true
+
+[wallpapers]
+# HDMI-1 = "/absolute/path.png"

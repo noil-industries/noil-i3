@@ -396,6 +396,8 @@ if not cargo.found()
   cargo = find_program('cargo', dirs: [cargo_bin])
 endif
 
+subdir('noili3-lock')
+
 custom_target(
   'noili3-app-launcher',
   input: ['noili3-app-launcher/Cargo.toml', 'noili3-app-launcher/Cargo.lock',
