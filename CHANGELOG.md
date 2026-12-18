@@ -1,6 +1,6 @@
 # noil-i3 changelog
 
-## 0.1 (unreleased)
+## 0.1 (2026-12-18)
 
 Initial release of noil-i3, an X11 tiling window manager based on i3 4.25.
 
