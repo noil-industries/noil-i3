@@ -33,6 +33,11 @@
  ³ xcb-util-cursor, to be precise.
  ⁴ Depending on your distribution, this might be considered part of xcb-util.
 
+ The noili3-app-launcher requires Rust and Cargo (tested with 1.85),
+ GIO (GLib 2.72+), Qt 6.5+ Quick, Controls, Effects, qmake6, moc,
+ rcc, librsvg, Cairo, libxcb, pkg-config and a C++17 compiler.
+ See noili3-app-launcher/README.md for installation and testing.
+
  The Rust i3bar requires Cargo and rustc (tested with 1.85.0), Cairo and
  pkg-config. Cargo fetches the versions pinned in i3bar/Cargo.lock. The
  bundled status profile uses i3status at runtime.

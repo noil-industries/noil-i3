@@ -7,6 +7,10 @@ noili3 is a tiling window manager for X11. It is a fork of the
 What's different from i3
 ------------------------
 
+- **[Application launcher](noili3-app-launcher/README.md).** Press Alt+D or click the applications grid in
+  i3bar to search installed desktop entries. Use the arrow keys to select
+  an application, Enter to launch it and Ctrl+P to pin it. Escape clears
+  the search first and closes the menu when the search is empty.
 - **Animated workspace buttons in i3bar.** Buttons slide into place when
   workspaces are added, removed or reordered. Button colors fade smoothly
   instead of switching at once. The highlight slides over to the focused

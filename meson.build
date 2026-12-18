@@ -397,6 +397,24 @@ if not cargo.found()
 endif
 
 custom_target(
+  'noili3-app-launcher',
+  input: ['noili3-app-launcher/Cargo.toml', 'noili3-app-launcher/Cargo.lock',
+          'noili3-app-launcher/build.rs', 'noili3-app-launcher/src/main.rs',
+          'noili3-app-launcher/src/quick.cpp', 'noili3-app-launcher/build.sh',
+          'noili3-app-launcher/src/application.rs', 'noili3-app-launcher/src/state.rs',
+          'noili3-app-launcher/src/config.rs', 'noili3-app-launcher/src/ipc.rs',
+          'noili3-app-launcher/config/launcher.toml', 'noili3-app-launcher/resources.qrc',
+          'noili3-app-launcher/qml/Main.qml', 'noili3-app-launcher/qml/Background.qml',
+          'noili3-app-launcher/qml/Footer.qml', 'noili3-app-launcher/qml/AppIcon.qml'],
+  output: 'noili3-app-launcher',
+  command: [find_program('sh'), '@INPUT5@', cargo, '@INPUT0@',
+            meson.current_build_dir() / 'cargo', '@OUTPUT@'],
+  install: true,
+  install_dir: get_option('bindir'),
+  install_mode: 'rwxr-xr-x',
+)
+
+custom_target(
   'i3bar',
   input: ['i3bar/Cargo.toml', 'i3bar/Cargo.lock', 'i3bar/src/main.rs',
           'i3bar/src/apps.rs', 'i3bar/src/view.rs', 'i3bar/src/menu.rs', 'i3bar/noili3-status.conf', 'i3bar/noili3/Cargo.toml', 'i3bar/noili3/src/lib.rs'],

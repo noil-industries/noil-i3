@@ -181,7 +181,7 @@ pub fn draw(
         hits.push(Hit(
             x,
             x + pitch,
-            Action::Command("exec --no-startup-id rofi -show drun -show-icons"),
+            Action::Command("exec --no-startup-id noili3-app-launcher --toggle"),
         ));
         x += pitch;
         divider(x + extra / 2.)?;
