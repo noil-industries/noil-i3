@@ -21,10 +21,9 @@ Item {
     readonly property real enter: ease(1.2, .65) - ease(5.2, .65)
     readonly property real success: ease(4, .36) - ease(5, .36)
     readonly property real axis: prism ? 278 : 640
-    Image {
+    Rectangle {
         anchors.fill: parent
-        source: prism ? "prism.png" : "alpine.png"
-        fillMode: Image.PreserveAspectCrop
+        color: "#263b57"
     }
     Rectangle {
         anchors.fill: parent
