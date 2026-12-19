@@ -38,6 +38,12 @@
  rcc, librsvg, Cairo, libxcb, pkg-config and a C++17 compiler.
  See noili3-app-launcher/README.md for installation and testing.
 
+ The experimental noili3-lock requires Rust and Cargo 1.85+, C11 and
+ C++17 compilers, binutils, pkg-config, Linux-PAM headers, XCB,
+ libxkbcommon-x11, Qt 6.5+ Quick, Quick Effects, qmake6, rcc, the Qt XCB
+ plugin and Noto Sans. The default config uses xss-lock and logind.
+ See noili3-lock/README.md for setup and testing.
+
  The Rust i3bar requires Cargo and rustc (tested with 1.85.0), Cairo and
  pkg-config. Cargo fetches the versions pinned in i3bar/Cargo.lock. The
  bundled status profile uses i3status at runtime.

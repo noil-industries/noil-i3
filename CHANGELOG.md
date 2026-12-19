@@ -1,5 +1,31 @@
 # noil-i3 changelog
 
+## 0.2 (2026-12-19)
+
+### Application launcher
+
+- Press Alt+D in the default configuration or click the applications grid
+  in i3bar to open the [launcher](noili3-app-launcher/README.md) on the
+  focused workspace. Type to search installed applications, press Enter
+  to launch one, or use Ctrl+P to pin it. Drag favorites to reorder them.
+- To update an existing config, replace the dmenu shortcut with
+  `bindsym $mod+d exec --no-startup-id noili3-app-launcher --toggle`.
+
+### Experimental Alpine screen locker
+
+- The supplied configs now start `noili3-lock` through `xss-lock` in place
+  of i3lock. Mod+Ctrl+L requests a session lock through logind.
+- **Keep your existing locker until you have tested Alpine in a separate
+  session.** Meson does not install a PAM policy. Review the
+  [setup and recovery instructions](noili3-lock/README.md#staged-installation-and-rollback)
+  and [known risks](noili3-lock/SECURITY.md) before switching.
+
+### Building
+
+Both new programs build with the project. They require Rust and Cargo
+1.85+, a C++17 compiler and Qt 6.5+ with Qt Quick. See
+[DEPENDS](DEPENDS) for the additional libraries and tools.
+
 ## 0.1 (2026-12-18)
 
 Initial release of noil-i3, an X11 tiling window manager based on i3 4.25.

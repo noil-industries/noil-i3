@@ -11,6 +11,9 @@ What's different from i3
   i3bar to search installed desktop entries. Use the arrow keys to select
   an application, Enter to launch it and Ctrl+P to pin it. Escape clears
   the search first and closes the menu when the search is empty.
+- **Experimental Alpine screen locker.** The default configs use
+  `noili3-lock` with `xss-lock`. Review the [staged installation guide](noili3-lock/README.md#staged-installation-and-rollback)
+  before switching lockers. Meson leaves PAM configuration to the administrator.
 - **Animated workspace buttons in i3bar.** Buttons slide into place when
   workspaces are added, removed or reordered. Button colors fade smoothly
   instead of switching at once. The highlight slides over to the focused
@@ -46,6 +49,9 @@ The config file format is the same as i3's, so the
 
 Building and installing
 -----------------------
+
+See [DEPENDS](DEPENDS) for build requirements, including Rust, Qt Quick
+and Linux-PAM for the new desktop tools.
 
 ```sh
 meson setup build
